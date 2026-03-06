@@ -1,0 +1,153 @@
+/* Alapbeállítások */
+:root {
+    --primary: #4f46e5;
+    --secondary: #1e293b;
+    --accent: #f59e0b;
+    --bg: #f1f5f9;
+    --card-bg: #ffffff;
+    --text: #334155;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    display: grid;
+    grid-template-areas: 
+        "header header"
+        "main sidebar"
+        "footer footer";
+    grid-template-columns: 1fr 300px;
+    grid-template-rows: auto 1fr auto;
+    min-height: 100vh;
+}
+
+/* Header & Nav */
+header {
+    grid-area: header;
+    background: var(--secondary);
+    color: white;
+    padding: 1rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+nav a:hover { color: var(--accent); }
+
+/* Fő tartalom és Oldalsáv */
+main { grid-area: main; padding: 2rem; }
+
+aside {
+    grid-area: sidebar;
+    background: #e2e8f0;
+    padding: 2rem;
+    border-left: 1px solid #cbd5e1;
+}
+
+aside ul { list-style: none; }
+aside li { margin-bottom: 10px; }
+aside a { text-decoration: none; color: var(--primary); font-weight: bold; }
+
+/* Eseménykártyák */
+.event-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.event-card {
+    background: var(--card-bg);
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+    border-left: 8px solid var(--primary);
+    transition: transform 0.2s;
+}
+
+.event-card:hover { transform: translateY(-3px); }
+
+.actions { margin-top: 15px; display: flex; gap: 10px; }
+
+button {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.btn-star { background: var(--accent); color: white; }
+.btn-details { background: var(--primary); color: white; }
+
+/* Táblázat */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    margin-top: 20px;
+}
+
+th, td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+th { background: var(--secondary); color: white; }
+
+/* Galéria */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.folder {
+    background: white;
+    padding: 20px;
+    text-align: center;
+    border-radius: 10px;
+    border: 2px dashed #cbd5e1;
+}
+
+/* Footer */
+footer {
+    grid-area: footer;
+    background: var(--secondary);
+    color: white;
+    text-align: center;
+    padding: 1.5rem;
+}
+
+/* Reszponzivitás */
+@media (max-width: 768px) {
+    body {
+        grid-template-areas: "header" "main" "sidebar" "footer";
+        grid-template-columns: 1fr;
+    }
+    aside { border-left: none; border-top: 1px solid #cbd5e1; }
+}

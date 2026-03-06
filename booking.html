@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <title>Foglalás - EventHorizon</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo"><h1>EventHorizon</h1></div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Főoldal</a></li>
+                <li><a href="booking.html">Foglalás</a></li>
+                <li><a href="gallery.html">Média</a></li>
+                <li><a href="contact.html">Kapcsolat</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main style="grid-column: span 2;">
+        <h2>Jegyárak összehasonlítása</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Jegytípus</th>
+                    <th>Ár (EUR)</th>
+                    <th>Belépés</th>
+                    <th>Extrák</th>
+                    <th>Műveletek</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Early Bird</td><td>25 €</td><td>Kapunyitás</td><td>Nincs</td><td>✏️ ❌</td></tr>
+                <tr><td>Diák</td><td>20 €</td><td>Kapunyitás</td><td>Ingyen üdítő</td><td>✏️ ❌</td></tr>
+                <tr><td>Normál</td><td>40 €</td><td>Kapunyitás</td><td>Nincs</td><td>✏️ ❌</td></tr>
+                <tr><td>VIP</td><td>100 €</td><td>Soron kívül</td><td>VIP Lounge</td><td>✏️ ❌</td></tr>
+                <tr><td>Támogatói</td><td>200 €</td><td>Soron kívül</td><td>Ajándék póló</td><td>✏️ ❌</td></tr>
+            </tbody>
+        </table>
+
+        <h2 style="margin-top:40px;">Foglalási űrlap</h2>
+        <form style="display:flex; flex-direction:column; gap:10px; max-width:400px;">
+            <input type="text" placeholder="Teljes név">
+            <select><option>Válassz jegyet...</option></select>
+            <button type="button" class="btn-details">Foglalás beküldése</button>
+        </form>
+    </main>
+
+    <footer><p>&copy; 2026 - EventHorizon</p></footer>
+</body>
+</html>
