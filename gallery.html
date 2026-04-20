@@ -16,18 +16,60 @@
                 <li><a href="contact.html">Kapcsolat</a></li>
             </ul>
         </nav>
+        
     </header>
 
     <main style="grid-column: span 2;">
         <h2>Médiaarchívum</h2>
-        <div class="gallery-grid">
-            <div class="folder">📁 <h3>Koncertek 2025</h3><p>24 kép</p></div>
-            <div class="folder">📁 <h3>Workshopok</h3><p>12 kép</p></div>
-            <div class="folder">📁 <h3>Sportnap</h3><p>45 kép</p></div>
-            <div class="folder">📁 <h3>Gála est</h3><p>8 kép</p></div>
+        
+        <div class="search-container" style="margin-bottom: 30px;">
+            <input type="text" id="gallerySearch" placeholder="Keresés a képek feliratai között..." style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #ccc;">
+        </div>
+
+        <div class="gallery-grid" style="margin-bottom: 40px;">
+            <div class="folder">📁 <h3>Koncertek</h3></div>
+            <div class="folder">📁 <h3>Workshopok</h3></div>
+        </div>
+
+        <div class="image-gallery">
+            <figure class="gallery-item">
+                <img src="https://picsum.photos/id/158/400/300" alt="Rock Koncert" class="thumb">
+                <figcaption>Nyári Rockfesztivál - Gitárszóló</figcaption>
+            </figure>
+
+            <figure class="gallery-item">
+                <img src="https://picsum.photos/id/180/400/300" alt="AI Workshop" class="thumb">
+                <figcaption>AI Workshop - Robotikai bemutató</figcaption>
+            </figure>
+
+            <figure class="gallery-item">
+                <img src="https://picsum.photos/id/65/400/300" alt="Sportnap" class="thumb">
+                <figcaption>Közösségi Sportnap - Maratoni rajt</figcaption>
+            </figure>
+
+            <figure class="gallery-item">
+                <img src="https://picsum.photos/id/249/400/300" alt="Gála" class="thumb">
+                <figcaption>Gála Est - Díjátadó ünnepség</figcaption>
+            </figure>
         </div>
     </main>
 
+    <div id="lightbox" class="lightbox">
+        <span class="close-lightbox">&times;</span>
+        <img class="lightbox-content" id="bigImage">
+        <div id="caption"></div>
+    </div>
+
     <footer><p>&copy; 2026 - EventHorizon</p></footer>
+
+    <script src="gallery.js"></script>
+    <script>
+        // Közös Dark Mode funkció
+        function toggleDarkMode() {
+            document.body.classList.toggle('light-theme');
+            localStorage.setItem('theme', document.body.classList.contains('light-theme') ? 'light' : 'dark');
+        }
+        if(localStorage.getItem('theme') === 'light') document.body.classList.add('light-theme');
+    </script>
 </body>
 </html>

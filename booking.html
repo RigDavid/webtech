@@ -2,7 +2,7 @@
 <html lang="hu">
 <head>
     <meta charset="UTF-8">
-    <title>Foglalás - EventHorizon</title>
+    <title>EventHorizon - Foglalás</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -11,7 +11,7 @@
         <nav>
             <ul>
                 <li><a href="index.html">Főoldal</a></li>
-                <li><a href="booking.html">Foglalás</a></li>
+                <li><a href="booking.html" class="active">Foglalás</a></li>
                 <li><a href="gallery.html">Média</a></li>
                 <li><a href="contact.html">Kapcsolat</a></li>
             </ul>
@@ -19,34 +19,165 @@
     </header>
 
     <main style="grid-column: span 2;">
-        <h2>Jegyárak összehasonlítása</h2>
-        <table>
-            <thead>
-                <tr>
-                    <th>Jegytípus</th>
-                    <th>Ár (EUR)</th>
-                    <th>Belépés</th>
-                    <th>Extrák</th>
-                    <th>Műveletek</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr><td>Early Bird</td><td>25 €</td><td>Kapunyitás</td><td>Nincs</td><td>✏️ ❌</td></tr>
-                <tr><td>Diák</td><td>20 €</td><td>Kapunyitás</td><td>Ingyen üdítő</td><td>✏️ ❌</td></tr>
-                <tr><td>Normál</td><td>40 €</td><td>Kapunyitás</td><td>Nincs</td><td>✏️ ❌</td></tr>
-                <tr><td>VIP</td><td>100 €</td><td>Soron kívül</td><td>VIP Lounge</td><td>✏️ ❌</td></tr>
-                <tr><td>Támogatói</td><td>200 €</td><td>Soron kívül</td><td>Ajándék póló</td><td>✏️ ❌</td></tr>
-            </tbody>
-        </table>
+        <section class="pricing-section">
+            <h2>Jegyárak és Összehasonlítás</h2>
+            
+            <div class="currency-switcher" style="margin-bottom: 15px;">
+                <label for="currency">Pénznem választása:</label>
+                <select id="currency">
+                    <option value="EUR">EUR (€)</option>
+                    <option value="HUF">HUF (Ft)</option>
+                </select>
+            </div>
 
-        <h2 style="margin-top:40px;">Foglalási űrlap</h2>
-        <form style="display:flex; flex-direction:column; gap:10px; max-width:400px;">
-            <input type="text" placeholder="Teljes név">
-            <select><option>Válassz jegyet...</option></select>
-            <button type="button" class="btn-details">Foglalás beküldése</button>
-        </form>
+            <table id="priceTable">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Jegytípus</th>
+                        <th>Ár</th>
+                        <th>Belépés</th>
+                        <th>Extrák</th>
+                        <th>Műveletek</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr data-price-eur="25">
+                        <td class="row-index">1</td>
+                        <td class="ticket-name">Early Bird</td>
+                        <td class="price-cell">25 €</td>
+                        <td>Kapunyitástól</td>
+                        <td>Nincs</td>
+                        <td><span class="edit-icon">✏️</span> <span class="delete-btn" style="cursor:pointer;">❌</span></td>
+                    </tr>
+                    <tr data-price-eur="20">
+                        <td class="row-index">2</td>
+                        <td class="ticket-name">Diák</td>
+                        <td class="price-cell">20 €</td>
+                        <td>Kapunyitástól</td>
+                        <td>Ingyen üdítő</td>
+                        <td><span class="edit-icon">✏️</span> <span class="delete-btn" style="cursor:pointer;">❌</span></td>
+                    </tr>
+                    <tr data-price-eur="40">
+                        <td class="row-index">3</td>
+                        <td class="ticket-name">Normál</td>
+                        <td class="price-cell">40 €</td>
+                        <td>Kapunyitástól</td>
+                        <td>Nincs</td>
+                        <td><span class="edit-icon">✏️</span> <span class="delete-btn" style="cursor:pointer;">❌</span></td>
+                    </tr>
+                    <tr data-price-eur="100">
+                        <td class="row-index">4</td>
+                        <td class="ticket-name">VIP</td>
+                        <td class="price-cell">100 €</td>
+                        <td>Soron kívül</td>
+                        <td>VIP Lounge, Catering</td>
+                        <td><span class="edit-icon">✏️</span> <span class="delete-btn" style="cursor:pointer;">❌</span></td>
+                    </tr>
+                    <tr data-price-eur="200">
+                        <td class="row-index">5</td>
+                        <td class="ticket-name">Támogatói</td>
+                        <td class="price-cell">200 €</td>
+                        <td>Soron kívül</td>
+                        <td>Ajándék póló, Backstage</td>
+                        <td><span class="edit-icon">✏️</span> <span class="delete-btn" style="cursor:pointer;">❌</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <hr style="margin: 40px 0;">
+
+        <section class="booking-form-section">
+            <h2>Foglalási adatok</h2>
+            <form id="bookingForm">
+                <div class="form-group">
+                    <label>Teljes név (Vezetéknév és Keresztnév):</label>
+                    <input type="text" id="fullName" required placeholder="Pl. Kovács János" pattern="^[a-zA-ZáéíóöőúüűÁÉÍÓÖŐÚÜŰ]{2,}\s[a-zA-ZáéíóöőúüűÁÉÍÓÖŐÚÜŰ]{2,}$">
+                </div>
+
+                <div class="form-group">
+                    <label>E-mail cím:</label>
+                    <input type="email" id="email" required placeholder="pelda@email.hu">
+                </div>
+
+                <div class="form-group">
+                    <label>Telefonszám:</label>
+                    <input type="tel" id="phone" required placeholder="Pl. +36 30 123 4567" pattern="^(\+36|\+40|06|0)[\s-]?\d{2,3}[\s-]?\d{3}[\s-]?\d{3,4}$">
+                </div>
+
+                <div class="form-group">
+                    <label>Megye:</label>
+                    <select id="county" required>
+                        <option value="">Válassz megyét...</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Nem:</label>
+                    <input type="radio" name="gender" value="male" required> Férfi
+                    <input type="radio" name="gender" value="female"> Nő
+                </div>
+
+                <div class="form-group">
+                    <input type="checkbox" id="carCheck"> Saját gépkocsival érkezem
+                </div>
+
+                <div class="form-group" id="licensePlateGroup" style="display: none;">
+                    <label>Gépkocsi rendszáma:</label>
+                    <input type="text" id="licensePlate" placeholder="ABC-123">
+                </div>
+
+                <hr>
+                <h3>Jegykalkulátor</h3>
+                <div class="form-group">
+                    <label>Jegytípus:</label>
+                    <select id="calcTicketType">
+                        <option value="0" data-price="0">Válassz típust...</option>
+                        <option value="25" data-name="Early Bird">Early Bird (25 €)</option>
+                        <option value="20" data-name="Diák">Diák (20 €)</option>
+                        <option value="40" data-name="Normál">Normál (40 €)</option>
+                        <option value="100" data-name="VIP">VIP (100 €)</option>
+                        <option value="200" data-name="Támogatói">Támogatói (200 €)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Jegyek száma (1-10):</label>
+                    <input type="number" id="ticketCount" min="1" max="10" step="1" value="1">
+                </div>
+
+                <div class="form-group">
+                    <label>Kuponkód:</label>
+                    <input type="text" id="couponCode" placeholder="">
+                </div>
+
+                <div class="total-display" style="font-size: 1.5rem; font-weight: bold; color: #4f46e5; margin: 20px 0;">
+                    Végösszeg: <span id="finalTotal">0</span> €
+                </div>
+
+                <div class="form-group">
+                    <label>Speciális igények (max 500 karakter):</label>
+                    <textarea id="specialNeeds" maxlength="500" placeholder="Ételallergia, megjegyzés..."></textarea>
+                    <p><small><span id="charCount">0</span>/500 karakter</small></p>
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" required> Elfogadom a feltételeket
+                    </label>
+                </div>
+
+                <div class="form-buttons">
+                    <button type="submit" class="btn-details">Foglalás elküldése</button>
+                    <button type="reset" class="btn-star">Adatok törlése</button>
+                </div>
+            </form>
+        </section>
     </main>
 
     <footer><p>&copy; 2026 - EventHorizon</p></footer>
+    <script src="megyek.js"></script>
+    <script src="booking.js"></script>
 </body>
 </html>

@@ -2,6 +2,7 @@
 <html lang="hu">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>EventHorizon - Főoldal</title>
     <link rel="stylesheet" href="style.css">
 </head>
@@ -19,27 +20,90 @@
     </header>
 
     <main>
-        <input type="text" placeholder="Keresés..." style="width:100%; padding:10px; margin-bottom:20px;">
-        <div class="event-list">
-            <article class="event-card" id="ev1">
-                <h2>Nyári Rockfesztivál</h2>
-                <p><strong>Kategória:</strong> Koncert | <strong>Időpont:</strong> 2026.07.15</p>
-                <p>A térség legnagyobb szabadtéri rockeseménye.</p>
-                <div class="actions">
-                    <button class="btn-star">⭐ Érdekel</button>
-                    <button class="btn-details">Részletek</button>
-                </div>
-            </article>
-            <article class="event-card" id="ev2" style="border-left-color: #10b981;">
-                <h2>AI Workshop</h2>
-                <p><strong>Kategória:</strong> Oktatás | <strong>Időpont:</strong> 2026.08.10</p>
-                <p>Tanulj a legújabb nyelvi modellekről szakértőktől.</p>
-                <div class="actions">
-                    <button class="btn-star">⭐ Érdekel</button>
-                    <button class="btn-details">Részletek</button>
-                </div>
-            </article>
+        <div id="countdown-wrapper" style="background: #eef2ff; padding: 15px; border-radius: 8px; margin-bottom: 20px; text-align: center; border: 1px solid #6366f1;">
+            <h3 id="countdown-timer">Töltés...</h3>
+        </div>
+
+        <div class="controls" style="margin-bottom: 20px; display: flex; flex-wrap: wrap; gap: 10px;">
+            <input type="text" id="searchInput" placeholder="Keresés cím alapján..." style="flex: 1; min-width: 200px; padding: 10px; border-radius: 5px; border: 1px solid #ccc;">
+            
+            <div class="category-filters">
+                <button class="filter-btn" data-cat="all">Összes</button>
+                <button class="filter-btn" data-cat="Nemzetközi">Nemzetközi</button>
+                <button class="filter-btn" data-cat="Regionális">Regionális</button>
+                <button class="filter-btn" data-cat="Közösségi">Közösségi</button>
             </div>
+
+            <select id="sortSelect" style="padding: 10px; border-radius: 5px;">
+                <option value="default">Rendezés</option>
+                <option value="name">Név szerint (A-Z)</option>
+                <option value="date">Dátum szerint</option>
+            </select>
+        </div>
+
+        <p id="noResults" style="display:none; color: red; font-weight: bold;">Nincs a keresésnek megfelelő esemény.</p>
+
+        <div class="event-list" id="eventContainer">
+            <article class="event-card Nemzetközi" id="ev1" data-date="2026-07-15T20:00:00">
+                <h2 class="event-title">Nyári Rockfesztivál</h2>
+                <p><strong>Kategória:</strong> <span class="cat-label">Nemzetközi</span> | <strong>Időpont:</strong> 2026.07.15</p>
+                <p class="description">A térség legnagyobb szabadtéri rockeseménye.</p>
+                <div class="actions">
+                    <button class="btn-star">⭐ Érdekel</button>
+                    <button class="btn-details">Részletek</button>
+                </div>
+            </article>
+
+            <article class="event-card Regionális" id="ev2" data-date="2026-08-10T09:00:00" style="border-left-color: #10b981;">
+                <h2 class="event-title">AI Workshop</h2>
+                <p><strong>Kategória:</strong> <span class="cat-label">Regionális</span> | <strong>Időpont:</strong> 2026.08.10</p>
+                <p class="description">Tanulj a legújabb nyelvi modellekről szakértőktől.</p>
+                <div class="actions">
+                    <button class="btn-star">⭐ Érdekel</button>
+                    <button class="btn-details">Részletek</button>
+                </div>
+            </article>
+
+            <article class="event-card Közösségi" id="ev3" data-date="2026-07-12T18:00:00">
+                <h2 class="event-title">Vibe</h2>
+                <p><strong>Kategória:</strong> <span class="cat-label">Közösségi</span> | <strong>Időpont:</strong> 2026.07.12</p>
+                <p class="description">A térség legnagyobb fesztiválja.</p>
+                <div class="actions">
+                    <button class="btn-star">⭐ Érdekel</button>
+                    <button class="btn-details">Részletek</button>
+                </div>
+            </article>
+
+            <article class="event-card Regionális" id="ev4" data-date="2026-10-10T10:00:00" style="border-left-color: #10b981;">
+                <h2 class="event-title">AI Workshop2</h2>
+                <p><strong>Kategória:</strong> <span class="cat-label">Regionális</span> | <strong>Időpont:</strong> 2026.10.10</p>
+                <p class="description">Tanulj meg többet a legújabb nyelvi modellekről szakértőktől.</p>
+                <div class="actions">
+                    <button class="btn-star">⭐ Érdekel</button>
+                    <button class="btn-details">Részletek</button>
+                </div>
+            </article>
+
+            <article class="event-card Nemzetközi" id="ev5" data-date="2026-12-15T19:00:00">
+                <h2 class="event-title">Téli Rockfesztivál</h2>
+                <p><strong>Kategória:</strong> <span class="cat-label">Nemzetközi</span> | <strong>Időpont:</strong> 2026.12.15</p>
+                <p class="description">A térség legnagyobb szabadtéri téli rockeseménye.</p>
+                <div class="actions">
+                    <button class="btn-star">⭐ Érdekel</button>
+                    <button class="btn-details">Részletek</button>
+                </div>
+            </article>
+
+            <article class="event-card Regionális" id="ev6" data-date="2027-03-10T09:00:00" style="border-left-color: #10b981;">
+                <h2 class="event-title">AI Workshop3</h2>
+                <p><strong>Kategória:</strong> <span class="cat-label">Regionális</span> | <strong>Időpont:</strong> 2027.03.10</p>
+                <p class="description">Tanulj sokat a legújabb nyelvi modellekről szakértőktől.</p>
+                <div class="actions">
+                    <button class="btn-star">⭐ Érdekel</button>
+                    <button class="btn-details">Részletek</button>
+                </div>
+            </article>
+        </div>
     </main>
 
     <aside>
@@ -47,12 +111,15 @@
         <ul>
             <li><a href="#ev1">Rockfesztivál</a></li>
             <li><a href="#ev2">AI Workshop</a></li>
+            <li><a href="#ev3">Vibe Fesztivál</a></li>
         </ul>
     </aside>
 
     <footer>
         <p>&copy; 2026 - EventHorizon Portál</p>
-        <button onclick="window.scrollTo(0,0)" style="margin-top:10px;">Vissza a tetejére</button>
+        <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" style="margin-top:10px; cursor: pointer;">Vissza a tetejére</button>
     </footer>
+
+    <script src="script.js"></script>
 </body>
 </html>
